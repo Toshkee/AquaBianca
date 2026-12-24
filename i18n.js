@@ -36,7 +36,7 @@ const EN = new Map(Object.entries({
   'Gazirana prirodna mineralna voda Aqua Bianca — jedinstven ukus i balans minerala za svaku priliku.': 'Aqua Bianca sparkling natural mineral water — a unique taste and mineral balance for every occasion.',
   'Pogledajte asortiman': 'Explore the range',
   // showcase (static + generated)
-  'Prirodna izvorska voda': 'Natural spring water', 'Gazirana prirodna mineralna voda': 'Sparkling natural mineral water', 'Pomjerite kursor preko boce': 'Move your cursor over the bottle',
+  'Prirodna izvorska voda': 'Natural spring water', 'Gazirana prirodna mineralna voda': 'Sparkling natural mineral water',
   'PET ambalaža · Junior': 'PET bottle · Junior', 'PET ambalaža · Sport čep': 'PET bottle · Sport cap', 'Galon · nepovratna ambalaža': 'Cooler bottle · single-use',
   'Galon · povratna ambalaža': 'Cooler bottle · returnable', 'Galon': 'Cooler', 'Staklo': 'Glass',
   'Izvorska voda Aqua Bianca potiče iz netaknute prirode planinskog izvora između Nacionalnog parka Biogradska gora i rijeke Tare koja je pod zaštitom UNESCO-a. Jedinstveni balans minerala čini Aqua Biancu pravim izborom za cijelu porodicu i za svaku priliku.':
@@ -85,7 +85,6 @@ const EN = new Map(Object.entries({
   'Galoni od 10 l (nepovratna) i 15 / 19 l (povratna ambalaža) za aparate za vodu.': '10 l single-use and 15 / 19 l returnable cooler bottles for water dispensers.',
   'Naručite galone': 'Order cooler bottles',
   'za poručivanje.': 'for trade orders.', 'Sve': 'All', 'Izvorska': 'Spring', 'Kisjela': 'Sparkling', 'Galoni': 'Coolers',
-  'Prototip: komada u pakovanju, pakovanja po paleti i EAN kodove dostavlja klijent — polja su namjerno prazna.': 'Prototype: units per pack, packs per pallet and EAN codes will be provided by the client — these fields are intentionally empty.',
   'Proizvod': 'Product', 'Zapremina': 'Volume', 'Kom / pak': 'Units / pack', 'Pak / paleta': 'Packs / pallet',
   'PET · Junior': 'PET · Junior', 'PET · Sport čep': 'PET · Sport cap', 'Galon · nepovratna': 'Cooler · single-use', 'Galon · povratna': 'Cooler · returnable', 'Upit': 'Enquiry',
   'Od upita': 'From enquiry', 'do isporuke.': 'to delivery.',
@@ -101,7 +100,11 @@ const EN = new Map(Object.entries({
   'Opšti upit': 'General enquiry', 'Distribucija / veleprodaja': 'Distribution / wholesale', 'Maloprodaja': 'Retail',
   'Galoni za kancelariju / dom': 'Cooler bottles for office / home', 'Mediji': 'Media', 'Grad / region': 'City / region',
   'Proizvodi od interesa': 'Products of interest', 'Izvorska PET': 'Spring PET', 'Izvorska staklo': 'Spring glass', 'Kisjela PET': 'Sparkling PET', 'Kisjela staklo': 'Sparkling glass',
-  'Poruka': 'Message', 'Pošaljite poruku': 'Send message', 'Prototip — forma nije povezana.': 'Prototype — the form is not connected.',
+  'Poruka': 'Message', 'Pošaljite poruku': 'Send message',
+  'Otvara se vaš e-mail sa popunjenim upitom, ostaje samo da ga pošaljete. Ako se ne otvori, pišite na office@aquabianca.com.':
+    'Your e-mail app is opening with the enquiry filled in, all that is left is to send it. If it does not open, write to office@aquabianca.com.',
+  // vodopad
+  'Zaustavi vodu': 'Pause the water', 'Pusti vodu': 'Play the water',
   // footer
   'Voda je život. Izaberite najbolje.': 'Water is life. Choose the best.',
   'Izvorska voda — PET': 'Spring water — PET', 'Izvorska voda — Staklo': 'Spring water — Glass', 'Kisjela voda — PET': 'Sparkling water — PET', 'Kisjela voda — Staklo': 'Sparkling water — Glass',
@@ -109,7 +112,7 @@ const EN = new Map(Object.entries({
   // image alts
   'Izvorska voda Aqua Bianca u PET ambalaži': 'Aqua Bianca spring water in PET bottles', 'Izvorska voda Aqua Bianca u staklenoj ambalaži': 'Aqua Bianca spring water in glass bottles',
   'Kisjela voda Aqua Bianca u PET ambalaži': 'Aqua Bianca sparkling water in PET bottles', 'Kisjela voda Aqua Bianca u staklenoj ambalaži': 'Aqua Bianca sparkling water in glass bottles',
-  'Pogled iz vazduha na dolinu kod Kolašina': 'Aerial view of the valley near Kolašin', 'Staklena boca Aqua Bianca na stijeni uz more': 'Aqua Bianca glass bottle on a rock by the sea',
+  'Pogled iz vazduha na dolinu kod Kolašina': 'Aerial view of the valley near Kolašin', 'Dolina kod Kolašina': 'Valley near Kolašin', 'Staklena boca Aqua Bianca na stijeni uz more': 'Aqua Bianca glass bottle on a rock by the sea',
   'Sipanje vode Aqua Bianca u čašu': 'Pouring Aqua Bianca into a glass', 'Aqua Bianca Sport na treningu': 'Aqua Bianca Sport at the gym',
   'Boca Aqua Bianca na putovanju': 'Aqua Bianca bottle on the road', 'Aqua Bianca u staklu uz kafu': 'Aqua Bianca in glass with coffee', 'Aqua Bianca uz bazen': 'Aqua Bianca by the pool',
   'Koncert uz podršku Aqua Bianca': 'Concert supported by Aqua Bianca', 'Program Sadimo-gradimo': 'The Sadimo-gradimo programme', 'Aqua Bianca boca na bini': 'Aqua Bianca bottle on stage',
@@ -146,7 +149,6 @@ const EN = new Map(Object.entries({
   'Saradnje': 'Partnerships', 'koje traju.': 'that last.', 'Serija × Aqua Bianca': 'TV series × Aqua Bianca',
   'Godinama sarađujemo sa partnerima koji, kao i mi, okupljaju ljude širom Crne Gore.': 'For years we have worked with partners who, like us, bring people together across Montenegro.',
   // video
-  'Boca Aqua Bianca izranja iz mape Crne Gore, kod Kolašina': 'An Aqua Bianca bottle rising from a map of Montenegro, near Kolašin',
   'Reklama za Aqua Bianca kisjelu vodu uz kafu': 'Aqua Bianca sparkling water advert, served with coffee',
 }));
 
@@ -203,7 +205,7 @@ export function setLang(l, { push = true } = {}) {
   if (push) {
     const u = new URL(location.href);
     if (current === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
-    history.replaceState(null, '', u);
+    try { history.replaceState(null, '', u); } catch { /* ugrađeni pregled ne dozvoljava promjenu adrese */ }
   }
   dispatchEvent(new CustomEvent('ab:lang', { detail: current }));
 }

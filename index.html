@@ -1,11 +1,14 @@
 <!doctype html>
 <html lang="sr-ME">
-<script>document.documentElement.classList.add('js')</script>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aqua Bianca — Prirodna izvorska voda</title>
 <meta name="description" content="Aqua Bianca — prirodna izvorska i kisjela voda iz netaknute prirode između Nacionalnog parka Biogradska gora i rijeke Tare.">
+<meta name="theme-color" content="#042052">
+<link rel="preload" as="image" href="assets/video-web/vodopad-m.jpg" media="(max-aspect-ratio: 5/8)">
+<link rel="preload" as="image" href="assets/video-web/vodopad.jpg" media="not all and (max-aspect-ratio: 5/8)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
@@ -14,6 +17,13 @@
 <link rel="alternate" hreflang="en" href="https://www.aquabianca.com/?lang=en">
 </head>
 <body>
+
+<!-- ============ VODOPAD: stalna pozadina cijelog sajta, sadržaj se lista preko nje ============ -->
+<div class="falls" id="vodopad" aria-hidden="true">
+  <video id="vodopadVideo" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+  <canvas id="vodopadGL"></canvas>
+  <div class="falls-veil" id="vodopadVeil"></div>
+</div>
 
 <!-- ============ HEADER ============ -->
 <header class="header" id="header">
@@ -49,13 +59,8 @@
 
 <main id="top">
 
-<!-- ============ HERO (video iz prirode, WebGL talasanje prati kursor) ============ -->
-<section class="hero" id="hero" data-hero>
-  <video class="hero-video" id="heroVideo" muted loop playsinline preload="auto" poster="assets/video-web/hero-poster.jpg" aria-hidden="true">
-    <source src="assets/video-web/hero.mp4" type="video/mp4">
-  </video>
-  <canvas id="heroGL" aria-hidden="true"></canvas>
-  <div class="hero-fallback" aria-hidden="true"></div>
+<!-- ============ HERO (vodopad je u pozadini, ovdje je samo tekst) ============ -->
+<section class="hero" id="hero" data-veil="0">
   <div class="hero-shade" aria-hidden="true"></div>
 
   <div class="hero-inner">
@@ -71,41 +76,49 @@
     <div><span class="k">Natrijum</span><span class="v">2,20 mg/l</span></div>
     <div><span class="k">Standardi</span><span class="v">HACCP · ISO 9001:2015</span></div>
     <a href="#uvod" class="scroll-cue" aria-label="Skrolujte dolje"><span></span></a>
+    <button class="water-btn" type="button" data-voda aria-label="Zaustavi vodu"><i aria-hidden="true"></i></button>
   </div>
 </section>
 
-<!-- ============ INTRO STATEMENT (bros-style) ============ -->
-<section class="statement" id="uvod">
+<!-- ============ UVODNA REČENICA ============ -->
+<section class="statement on-water" id="uvod" data-veil=".6">
   <p class="reveal">Svaka kapljica vode Aqua Bianca dolazi iz netaknute prirode između Nacionalnog parka Biogradska gora i rijeke Tare koja je pod zaštitom UNESCO-a. To je čini jedinstvenom i balansiranom na način na koji to samo priroda može da podari.</p>
 </section>
 
-<!-- ============ COLLECTIONS BENTO ============ -->
-<section class="collections wrap">
-  <a class="tile tile-s reveal" href="#asortiman" data-goto="izvorska-pet">
-    <img src="assets/web/mirna-PET2w.jpg" alt="Izvorska voda Aqua Bianca u PET ambalaži" loading="lazy">
-    <video class="tile-video" muted loop playsinline preload="none" poster="assets/video-web/izvorska-loop.jpg" data-src="assets/video-web/izvorska-loop.mp4" aria-hidden="true"></video>
-    <span class="tile-label">Izvorska voda<small>PET ambalaža</small></span>
-    <span class="tile-btn">Pogledaj asortiman</span>
+<!-- ============ ČETIRI LINIJE PROIZVODA: boce na staklu ispred vodopada ============ -->
+<section class="collections wrap on-water" data-veil=".44">
+  <a class="tile reveal" href="#asortiman" data-goto="izvorska-pet">
+    <span class="tile-set" aria-hidden="true">
+      <img src="assets/cutouts-web/mirna_15.webp" width="419" height="1400" style="--h:0.97" alt="" loading="lazy">
+      <img src="assets/cutouts-web/mirna_05.webp" width="413" height="1400" style="--h:0.68" alt="" loading="lazy">
+      <img src="assets/cutouts-web/mirna_033.webp" width="472" height="1400" style="--h:0.55" alt="" loading="lazy">
+    </span>
+    <span class="tile-foot"><span class="tile-label">Izvorska voda<small>PET ambalaža</small></span><span class="tile-btn">Pogledaj asortiman</span></span>
   </a>
-  <a class="tile tile-l reveal" href="#asortiman" data-goto="izvorska-staklo">
-    <img src="assets/web/mirna_Staklo_2025-voda.jpg" alt="Izvorska voda Aqua Bianca u staklenoj ambalaži" loading="lazy">
-    <span class="tile-label">Izvorska voda<small>Staklena ambalaža</small></span>
-    <span class="tile-btn">Pogledaj asortiman</span>
+  <a class="tile reveal" href="#asortiman" data-goto="izvorska-staklo">
+    <span class="tile-set" aria-hidden="true">
+      <img src="assets/cutouts-web/mirna_075_2025.webp" width="374" height="1400" style="--h:0.92" alt="" loading="lazy">
+      <img src="assets/cutouts-web/mirna_025_2025.webp" width="452" height="1400" style="--h:0.57" alt="" loading="lazy">
+    </span>
+    <span class="tile-foot"><span class="tile-label">Izvorska voda<small>Staklena ambalaža</small></span><span class="tile-btn">Pogledaj asortiman</span></span>
   </a>
-  <a class="tile tile-l green reveal" href="#asortiman" data-goto="kisjela-pet">
-    <img src="assets/web/Kisjela-033Fw.jpg" alt="Kisjela voda Aqua Bianca u PET ambalaži" loading="lazy">
-    <video class="tile-video" muted loop playsinline preload="none" poster="assets/video-web/kisjela-loop.jpg" data-src="assets/video-web/kisjela-loop.mp4" aria-hidden="true"></video>
-    <span class="tile-label">Kisjela voda<small>PET ambalaža</small></span>
-    <span class="tile-btn">Pogledaj asortiman</span>
+  <a class="tile reveal" href="#asortiman" data-goto="kisjela-pet">
+    <span class="tile-set" aria-hidden="true">
+      <img src="assets/cutouts-web/kisjela_033.webp" width="443" height="1400" style="--h:0.66" alt="" loading="lazy">
+      <img src="assets/cutouts-web/kisjela_033.webp" width="443" height="1400" style="--h:0.66" alt="" loading="lazy">
+    </span>
+    <span class="tile-foot"><span class="tile-label">Kisjela voda<small>PET ambalaža</small></span><span class="tile-btn">Pogledaj asortiman</span></span>
   </a>
-  <a class="tile tile-s green reveal" href="#asortiman" data-goto="kisjela-staklo">
-    <img src="assets/web/kisjela_Staklo_2025f.jpg" alt="Kisjela voda Aqua Bianca u staklenoj ambalaži" loading="lazy">
-    <span class="tile-label">Kisjela voda<small>Staklena ambalaža</small></span>
-    <span class="tile-btn">Pogledaj asortiman</span>
+  <a class="tile reveal" href="#asortiman" data-goto="kisjela-staklo">
+    <span class="tile-set" aria-hidden="true">
+      <img src="assets/cutouts-web/Staklo_gazirana_075_2025.webp" width="372" height="1400" style="--h:0.92" alt="" loading="lazy">
+      <img src="assets/cutouts-web/Staklo_gazirana_025_2025.webp" width="452" height="1400" style="--h:0.57" alt="" loading="lazy">
+    </span>
+    <span class="tile-foot"><span class="tile-label">Kisjela voda<small>Staklena ambalaža</small></span><span class="tile-btn">Pogledaj asortiman</span></span>
   </a>
 </section>
 
-<div class="marquee" aria-hidden="true">
+<div class="marquee on-water" aria-hidden="true">
   <div class="marquee-track">
     <span>Biogradska gora</span><i></i><span>Rijeka Tara · UNESCO</span><i></i><span>Kolašin</span><i></i><span>Nizak sadržaj minerala</span><i></i><span>HACCP</span><i></i><span>ISO 9001:2015</span><i></i>
     <span>Biogradska gora</span><i></i><span>Rijeka Tara · UNESCO</span><i></i><span>Kolašin</span><i></i><span>Nizak sadržaj minerala</span><i></i><span>HACCP</span><i></i><span>ISO 9001:2015</span><i></i>
@@ -114,9 +127,9 @@
 
 
 <!-- ============ SCROLL STORY: prave fotografije boca ============ -->
-<section class="story" id="prica" aria-label="Od izvora do boce">
+<section class="story on-water" id="prica" aria-label="Od izvora do boce" data-veil=".5">
   <div class="story-sticky">
-    <div class="story-bg" aria-hidden="true"><i class="pool p1"></i><i class="pool p2"></i><i class="pool p3"></i><span class="tint"></span></div>
+    <div class="story-bg" aria-hidden="true"><span class="tint"></span></div>
     <div class="story-stage" id="storyStage" aria-hidden="true">
       <img class="sb" data-b="izvPET" src="assets/cutouts-web/mirna_05.webp" alt="">
       <img class="sb" data-b="izvGlass" src="assets/cutouts-web/mirna_075_2025.webp" alt="">
@@ -152,15 +165,15 @@
       <article class="chap" data-a=".80" data-b="9">
         <h2 class="h2">Isti izvor. <em>Drugačiji karakter.</em></h2>
         <p>Gazirana prirodna mineralna voda Aqua Bianca — jedinstven ukus i balans minerala za svaku priliku.</p>
-        <a href="#asortiman" class="btn btn-dark">Pogledajte asortiman</a>
+        <a href="#asortiman" class="btn btn-light">Pogledajte asortiman</a>
       </article>
     </div>
     <div class="story-bar" aria-hidden="true"><span id="storyBar"></span></div>
   </div>
 </section>
 
-<!-- ============ PRODUCT SHOWCASE (WebGL liquid transition + bubbles) ============ -->
-<section class="showcase" id="asortiman">
+<!-- ============ ASORTIMAN: nova boca se „napuni“ odozdo, kisjela ima mjehuriće ============ -->
+<section class="showcase on-water" id="asortiman" data-veil=".6">
   <div class="wrap showcase-grid">
     <div class="sc-info">
       <div class="sc-tabs" role="tablist">
@@ -183,16 +196,15 @@
       </div>
     </div>
 
-    <div class="sc-stage" id="scStage">
-      <canvas id="productGL" aria-hidden="true"></canvas>
-      <img id="scFallback" class="sc-fallback" src="assets/web/mirna_033.jpg" alt="">
-      <span class="sc-hint">Pomjerite kursor preko boce</span>
+    <div class="sc-stage" id="scStage" aria-hidden="true">
+      <div class="sc-layer"><img src="assets/cutouts-web/mirna_033.webp" style="--h:.7" alt=""></div>
+      <canvas id="scBubbles"></canvas>
     </div>
   </div>
 </section>
 
 <!-- ============ MINERALS ============ -->
-<section class="minerals" id="sastav">
+<section class="minerals on-water" id="sastav" data-veil=".7">
   <div class="wrap">
     <div class="min-head">
       <h2 class="h2 light reveal">Prirodno nizak sadržaj minerala — <em>za svaki dan, za sve uzraste.</em></h2>
@@ -209,14 +221,11 @@
 </section>
 
 <!-- ============ ORIGIN ============ -->
-<section class="origin" id="izvor">
+<section class="origin on-water" id="izvor" data-veil=".68">
   <div class="wrap origin-grid">
     <figure class="origin-img reveal">
       <img src="assets/web/f18.jpg" alt="Pogled iz vazduha na dolinu kod Kolašina" loading="lazy" data-parallax>
-      <div class="origin-clip">
-        <video muted playsinline preload="none" poster="assets/video-web/izvor-mapa.jpg" data-src="assets/video-web/izvor-mapa.mp4" aria-label="Boca Aqua Bianca izranja iz mape Crne Gore, kod Kolašina"></video>
-        <span>Radigojno, Kolašin</span>
-      </div>
+      <figcaption>Dolina kod Kolašina</figcaption>
     </figure>
     <div class="origin-text">
       <h2 class="h2 reveal">Daleko od industrije. <em>Blizu prirode.</em></h2>
@@ -231,7 +240,7 @@
 </section>
 
 <!-- ============ QUALITY ============ -->
-<section class="quality" id="kvalitet">
+<section class="quality on-water" id="kvalitet" data-veil=".7">
   <div class="wrap quality-grid">
     <div>
       <h2 class="h2 reveal">Najzahtjevniji standardi <em>kvaliteta i bezbjednosti.</em></h2>
@@ -254,7 +263,7 @@
 </section>
 
 <!-- ============ TRENUCI (fotografije sa Instagrama) ============ -->
-<section class="moments" id="trenuci">
+<section class="moments on-water" id="trenuci" data-veil=".71">
   <div class="wrap">
     <div class="mom-head">
       <h2 class="h2 reveal">Uz vas. <em>Svaki dan.</em></h2>
@@ -273,7 +282,7 @@
 </section>
 
 <!-- ============ COMMUNITY ============ -->
-<section class="community" id="zajednica">
+<section class="community on-water" id="zajednica" data-veil=".67">
   <div class="wrap">
     <div class="comm-head">
       <h2 class="h2 reveal">Uvijek uz ljude. <em>Uvijek sa djecom.</em></h2>
@@ -286,22 +295,27 @@
       <img class="c4 reveal" src="assets/web/002.jpg" alt="Publika na koncertu" loading="lazy">
       <img class="c5 reveal" src="assets/web/41547e_003.jpg" alt="Sadimo-gradimo, Mall of Montenegro" loading="lazy">
     </div>
+  </div>
+</section>
 
+<!-- ============ SARADNJE (logotipi partnera) ============ -->
+<section class="collabs-band on-water" data-veil=".7">
+  <div class="wrap">
     <div class="collabs">
       <div class="collabs-head">
         <h3 class="reveal">Saradnje <em>koje traju.</em></h3>
         <p class="reveal">Godinama sarađujemo sa partnerima koji, kao i mi, okupljaju ljude širom Crne Gore.</p>
       </div>
       <ul class="collab-list">
-        <li class="reveal"><span class="cl-mark"><img class="cl-logo" style="--s:1.39" src="assets/partneri/rakija-fest.webp" alt="Rakija Fest" width="383" height="300" loading="lazy"></span><span class="cl-x">× Aqua Bianca</span></li>
-        <li class="reveal"><span class="cl-mark"><img class="cl-logo" src="assets/partneri/one.webp" alt="One" width="605" height="300" loading="lazy"></span><span class="cl-x">× Aqua Bianca</span></li>
-        <li class="reveal"><span class="cl-mark"><img class="cl-logo" src="assets/partneri/air-montenegro.svg" alt="Air Montenegro" width="286" height="153" loading="lazy"></span><span class="cl-x">× Aqua Bianca</span></li>
-        <li class="reveal"><span class="cl-mark"><img class="cl-logo" style="--s:1.15" src="assets/partneri/boranka.webp" alt="Boranka" width="469" height="300" loading="lazy"></span><span class="cl-x">× Aqua Bianca</span></li>
-        <li class="reveal"><span class="cl-mark"><img class="cl-logo" style="--s:0.8" src="assets/partneri/ascg.webp" alt="Atletski savez Crne Gore" width="889" height="133" loading="lazy"></span><span class="cl-x">× Aqua Bianca</span></li>
-        <li class="reveal"><span class="cl-mark"><img class="cl-logo" style="--s:1.3" src="assets/partneri/zrk-buducnost.webp" alt="ŽRK Budućnost" width="246" height="300" loading="lazy"></span><span class="cl-x">× Aqua Bianca</span></li>
-        <li class="reveal"><span class="cl-mark"><img class="cl-logo" style="--s:1.3" src="assets/partneri/pvk-buducnost.webp" alt="PVK Budućnost" width="299" height="300" loading="lazy"></span><span class="cl-x">× Aqua Bianca</span></li>
-        <li class="reveal"><span class="cl-mark"><img class="cl-logo" style="--s:1.3" src="assets/partneri/race-for-the-cure.webp" alt="Race for the Cure" width="304" height="300" loading="lazy"></span><span class="cl-x">× Aqua Bianca</span></li>
-        <li class="reveal"><span class="cl-mark"><img class="cl-logo cl-card" style="--s:1.3" src="assets/partneri/biser-bojane.webp" alt="Biser Bojane" width="715" height="300" loading="lazy"></span><span class="cl-x">Serija × Aqua Bianca</span></li>
+        <li class="reveal"><span class="cl-mark"><img class="cl-logo" style="--s:1.39" src="assets/partneri/bijeli/rakija-fest.webp" alt="Rakija Fest" width="383" height="300" loading="lazy"></span><span class="cl-x">× Aqua Bianca</span></li>
+        <li class="reveal"><span class="cl-mark"><img class="cl-logo" src="assets/partneri/bijeli/one.webp" alt="One" width="605" height="300" loading="lazy"></span><span class="cl-x">× Aqua Bianca</span></li>
+        <li class="reveal"><span class="cl-mark"><img class="cl-logo" src="assets/partneri/bijeli/air-montenegro.webp" alt="Air Montenegro" width="917" height="337" loading="lazy"></span><span class="cl-x">× Aqua Bianca</span></li>
+        <li class="reveal"><span class="cl-mark"><img class="cl-logo" style="--s:1.15" src="assets/partneri/bijeli/boranka.webp" alt="Boranka" width="469" height="300" loading="lazy"></span><span class="cl-x">× Aqua Bianca</span></li>
+        <li class="reveal"><span class="cl-mark"><img class="cl-logo" style="--s:0.62" src="assets/partneri/bijeli/ascg.webp" alt="Atletski savez Crne Gore" width="853" height="102" loading="lazy"></span><span class="cl-x">× Aqua Bianca</span></li>
+        <li class="reveal"><span class="cl-mark"><img class="cl-logo" style="--s:1.3" src="assets/partneri/bijeli/zrk-buducnost.webp" alt="ŽRK Budućnost" width="246" height="300" loading="lazy"></span><span class="cl-x">× Aqua Bianca</span></li>
+        <li class="reveal"><span class="cl-mark"><img class="cl-logo" style="--s:1.3" src="assets/partneri/bijeli/pvk-buducnost.webp" alt="PVK Budućnost" width="299" height="300" loading="lazy"></span><span class="cl-x">× Aqua Bianca</span></li>
+        <li class="reveal"><span class="cl-mark"><img class="cl-logo" style="--s:1.3" src="assets/partneri/bijeli/race-for-the-cure.webp" alt="Race for the Cure" width="304" height="300" loading="lazy"></span><span class="cl-x">× Aqua Bianca</span></li>
+        <li class="reveal"><span class="cl-mark"><span class="cl-name">Biser Bojane</span></span><span class="cl-x">Serija × Aqua Bianca</span></li>
       </ul>
     </div>
   </div>
@@ -309,7 +323,7 @@
 
 
 <!-- ============ GDJE NAS NAĆI (objekti koji služe Aqua Biancu) ============ -->
-<section class="venues" id="mjesta">
+<section class="venues on-water" id="mjesta" data-veil=".7">
   <div class="wrap">
     <div class="ven-head">
       <h2 class="h2 reveal">Na najboljim stolovima. <em>Širom Crne Gore.</em></h2>
@@ -333,7 +347,7 @@
           <g class="town" transform="translate(314.4 269)"><circle r="4"/><text x="13.6" y="6" text-anchor="start">Plav</text></g>
           <g class="town" transform="translate(139.4 281.2)"><circle r="4"/><text x="12.6" y="5.8" text-anchor="start">Danilovgrad</text></g>
           <g class="town" transform="translate(172.5 313.2)"><circle r="4"/><text x="13.5" y="5.8" text-anchor="start">Podgorica</text></g>
-          <g class="town" transform="translate(70.1 318)"><circle r="4"/><text x="7.9" y="-18" text-anchor="start">Kotor</text></g>
+          <g class="town" transform="translate(70.1 318)"><circle r="4"/><text x="17" y="-14" text-anchor="start">Kotor</text></g>
           <g class="town" transform="translate(101.8 327.4)"><circle r="4"/><text x="10.2" y="5.6" text-anchor="start">Cetinje</text></g>
           <g class="town" transform="translate(84.5 357.1)"><circle r="4"/><text x="-14.5" y="32.9" text-anchor="end">Budva</text></g>
           <g class="town" transform="translate(138.6 411.7)"><circle r="4"/><text x="13.4" y="6.3" text-anchor="start">Bar</text></g>
@@ -379,7 +393,7 @@
 </section>
 
 <!-- ============ ZA PARTNERE ============ -->
-<section class="p-hero" id="partneri">
+<section class="p-hero on-water" id="partneri" data-veil=".44">
   <div class="p-bg" aria-hidden="true"></div>
   <div class="lineup" id="lineup" aria-hidden="true">
     <img src="assets/cutouts-web/mirna_15_19_povratna.webp" style="--h:.5" data-d="8" alt="">
@@ -403,7 +417,7 @@
   </div>
 </section>
 
-<section class="channels">
+<section class="channels on-water" data-veil=".68">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="h2 reveal">Jedan izvor. <em>Tri načina saradnje.</em></h2>
@@ -422,13 +436,19 @@
         <a class="link-arrow" href="#kontakt" data-topic="horeca">Zatražite ponudu</a>
       </article>
       <article class="ch-card reveal">
-        <div class="ch-img"><img src="assets/web/mirna_15_19_povratna.jpg" alt="Galon 15/19 l na aparatu za vodu" loading="lazy"></div>
+        <div class="ch-img ch-glass"><img src="assets/cutouts-web/mirna_15_19_povratna.webp" width="703" height="1400" alt="Galon 15/19 l na aparatu za vodu" loading="lazy"></div>
         <h3>Kancelarije i domaćinstva</h3>
         <p>Galoni od 10 l (nepovratna) i 15 / 19 l (povratna ambalaža) za aparate za vodu.</p>
         <a class="link-arrow" href="#kontakt" data-topic="coolers">Naručite galone</a>
       </article>
     </div>
 
+  </div>
+</section>
+
+<!-- ============ BOCE SA VAŠIM IMENOM ============ -->
+<section class="cobrand-band on-water" data-veil=".7">
+  <div class="wrap">
     <div class="cobrand">
       <div class="cb-imgs">
         <img class="reveal" src="assets/venues-web/stara-carsija.webp" alt="Boca Aqua Bianca sa etiketom hotela Stara Čaršija" width="960" height="1280" loading="lazy">
@@ -449,7 +469,7 @@
   </div>
 </section>
 
-<section class="spec" id="specifikacija">
+<section class="spec on-water" id="specifikacija" data-veil=".76">
   <div class="wrap">
     <div class="spec-head">
       <h2 class="h2 reveal">Asortiman <em>za poručivanje.</em></h2>
@@ -460,7 +480,6 @@
         <button data-f="galon">Galoni</button>
       </div>
     </div>
-    <p class="proto-note">Prototip: komada u pakovanju, pakovanja po paleti i EAN kodove dostavlja klijent — polja su namjerno prazna.</p>
     <div class="table-wrap">
       <table class="spec-table">
         <thead><tr><th>Proizvod</th><th>Zapremina</th><th>Ambalaža</th><th>Kom / pak</th><th>Pak / paleta</th><th>EAN</th><th></th></tr></thead>
@@ -470,7 +489,7 @@
   </div>
 </section>
 
-<section class="process">
+<section class="process on-water" data-veil=".74">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="h2 reveal">Od upita <em>do isporuke.</em></h2>
@@ -485,7 +504,7 @@
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section class="contact" id="kontakt">
+<section class="contact on-water" id="kontakt" data-veil=".76">
   <div class="wrap contact-grid">
     <div>
       <h2 class="h2 reveal">Razgovarajmo.</h2>
@@ -529,14 +548,14 @@
         <label><input type="checkbox"><span>Galoni</span></label>
       </fieldset>
       <label><span>Poruka</span><textarea rows="4"></textarea></label>
-      <button class="btn btn-dark" type="submit">Pošaljite poruku</button>
+      <button class="btn btn-light" type="submit">Pošaljite poruku</button>
       <p class="form-note"></p>
     </form>
   </div>
 </section>
 </main>
 
-<footer class="footer">
+<footer class="footer on-water" data-veil=".2">
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <span class="wm-main">Aqua Bianca</span>
@@ -568,6 +587,7 @@
   <div class="wrap footer-bottom">
     <span>© 2026 DOO „Aqua Bianca“, Podgorica</span>
     <span>HACCP (SGS SK11/1548) · ISO 9001:2015</span>
+    <button class="water-link" type="button" data-voda><span>Zaustavi vodu</span></button>
   </div>
 </footer>
 
@@ -576,7 +596,7 @@
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
 } }
 </script>
-<script type="module">import { initChrome } from './chrome.js'; import { initB2B } from './b2b.js'; import { initI18n } from './i18n.js'; import { initMedia } from './media.js'; import { initVenues } from './venues.js'; initChrome(); initB2B(); initI18n(); initMedia(); initVenues();</script>
+<script type="module">import { initChrome } from './chrome.js'; import { initB2B } from './b2b.js'; import { initI18n } from './i18n.js'; import { initMedia } from './media.js'; import { initVenues } from './venues.js'; import { initVodopad } from './vodopad.js'; initVodopad(); initChrome(); initB2B(); initI18n(); initMedia(); initVenues();</script>
 <script type="module" src="main.js"></script>
 </body>
 </html>

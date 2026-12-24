@@ -3,6 +3,8 @@
  * (izdvojene sa originalnih fotografija proizvoda, assets/cutouts-web/).
  * Izvor → Sastav (oznake minerala uz bocu) → PET ili staklo → Kisjela voda (zelena scena, mjehurići).
  */
+import { BUBBLE_ZONE, makeBubbles, drawBubbles } from './mjehurici.js';
+
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const sm = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -29,12 +31,6 @@ function sample(keys, p) {
     if (p <= b[0]) { const t = sm(a[0], b[0], p); return a.slice(1).map((v, k) => v + (b[k + 1] - v) * t); }
   }
   return keys[keys.length - 1].slice(1);
-}
-
-// bubbles live in bottle-local coords: u ∈ [-1,1] across, v ∈ [0,1] from bottom
-const BUBBLE_ZONE = { kisPET: { w: .34, top: .74, label: [.55, .72] }, kisGlass: { w: .3, top: .62, label: [.27, .45] } };
-function makeBubbles(n) {
-  return Array.from({ length: n }, () => ({ u: Math.random() * 2 - 1, v: Math.random(), s: .04 + Math.random() * .1, r: Math.random(), ph: Math.random() * 6.28 }));
 }
 
 export function initStory() {
@@ -112,21 +108,8 @@ export function initStory() {
     ctx.clearRect(0, 0, W, H);
     const ba = sm(0.84, 0.95, p);
     if (ba > 0.01 && !reduce) {
-      for (const k of ['kisPET', 'kisGlass']) {
-        const b = rects[k], z = BUBBLE_ZONE[k];
-        for (const q of bubbles[k]) {
-          q.v += q.s * dt * 0.6;
-          if (q.v > z.top) { q.v = 0.04; q.u = Math.random() * 2 - 1; }
-          const x = b.cx + (q.u * z.w / 2) * b.w + Math.sin(t * 2 + q.ph) * 1.2;
-          const y = b.bottom - q.v * b.h;
-          const inLabel = q.v > z.label[0] && q.v < z.label[1];
-          const a = ba * (inLabel ? 0.15 : 0.85) * sm(0.04, 0.12, q.v) * (1 - sm(z.top - 0.08, z.top, q.v));
-          const rad = (0.8 + q.r * q.r * 2.6) * (b.h / 500);
-          ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(255,255,255,${a})`; ctx.lineWidth = 0.8; ctx.stroke();
-          ctx.fillStyle = `rgba(255,255,255,${a * 0.25})`; ctx.fill();
-        }
-      }
+      drawBubbles(ctx, bubbles.kisPET, rects.kisPET, BUBBLE_ZONE.pet, t, dt, ba);
+      drawBubbles(ctx, bubbles.kisGlass, rects.kisGlass, BUBBLE_ZONE.staklo075, t, dt, ba);
     }
     // reveal the bottles only once they have real positions
     if (!shown && decoded) { shown = true; section.classList.add('ready'); }

@@ -4,9 +4,8 @@ const $ = (id) => document.getElementById(id);
 
 export function initChrome() {
   const header = $('header');
-  const hero = document.querySelector('[data-hero]');
   const onScroll = () => {
-    header.classList.toggle('solid', !hero || scrollY > hero.offsetHeight - 120);
+    header.classList.toggle('solid', scrollY > 60);
     const img = document.querySelector('[data-parallax]');
     if (img && !reduceMotion) {
       const r = img.parentElement.getBoundingClientRect();
@@ -19,7 +18,7 @@ export function initChrome() {
   const burger = $('burger'), menu = $('mobileMenu');
   const toggle = (open) => {
     burger.setAttribute('aria-expanded', open); menu.classList.toggle('open', open);
-    header.classList.toggle('menu-open', open); document.body.style.overflow = open ? 'hidden' : '';
+    header.classList.toggle('menu-open', open); document.body.classList.toggle('menu-open', open); document.body.style.overflow = open ? 'hidden' : '';
   };
   burger.onclick = () => toggle(burger.getAttribute('aria-expanded') !== 'true');
   menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggle(false)));
