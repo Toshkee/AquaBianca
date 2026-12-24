@@ -2,7 +2,8 @@
 import { t, num, onLang, lang } from './i18n.js';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// logistika (kom/pak, pak/paleta, EAN) dolazi od klijenta
+// Logistika: na kraj reda dodati kom/pak, pak/paleta i EAN, npr. [..., 'mirna_033', '12', '126', '3890012345678'].
+// Kolone se pojavljuju u tabeli čim bar jedan proizvod ima upisan podatak.
 const SPEC = [
   ['Izvorska voda', '0,25 l', 'PET · Junior', 'izvorska', 'mirna_025_JUNIOR'],
   ['Izvorska voda', '0,33 l', 'PET', 'izvorska', 'mirna_033'],
@@ -18,16 +19,36 @@ const SPEC = [
   ['Izvorska voda', '10 l', 'Galon · nepovratna', 'galon', 'mirna_10_istakac'],
   ['Izvorska voda', '15 / 19 l', 'Galon · povratna', 'galon', 'mirna_15_19_povratna'],
 ];
+const HAS_LOGISTICS = SPEC.some((row) => row.slice(5).some(Boolean));
 const TOPIC = { izvorska: 'distribution', kisjela: 'distribution', galon: 'coolers' };
 
 function renderSpec(filter = 'all') {
-  document.getElementById('specBody').innerHTML = SPEC.filter((r) => filter === 'all' || r[3] === filter).map(([name, vol, pack, cat, img]) => `
+  document.getElementById('specBody').innerHTML = SPEC.filter((r) => filter === 'all' || r[3] === filter).map(([name, vol, pack, cat, img, perPack, perPallet, ean]) => `
     <tr class="${cat}">
-      <td><span class="sp-prod"><img src="assets/web/${img}.jpg" alt="" loading="lazy"><span>${t(name)}</span></span></td>
+      <td><span class="sp-prod"><img src="assets/cutouts-web/min/${img}.webp" alt="" height="52" loading="lazy"><span>${t(name)}</span></span></td>
       <td class="sp-vol" data-name="${t(name)}">${num(vol)}</td><td>${t(pack)}</td>
-      <td class="tbd">—</td><td class="tbd">—</td><td class="tbd">—</td>
+      ${[perPack, perPallet, ean].map((v) => (v ? `<td>${v}</td>` : '<td class="tbd">—</td>')).join('')}
       <td><a href="#kontakt" class="sp-add" data-topic="${TOPIC[cat]}">${lang() === 'en' ? 'Enquire' : 'Upit'}</a></td>
     </tr>`).join('');
+}
+
+/* Forma: otvara e-mail posjetioca sa već popunjenim upitom, bez servera i bez čuvanja podataka na sajtu. */
+const MAIL = 'office@aquabianca.com';
+function sendEnquiry(form) {
+  const line = (label, value) => (value ? `${label}: ${value}` : '');
+  const text = (el) => el.textContent.replace(/\s+/g, ' ').trim();
+  const topic = form.querySelector('#topic');
+  const fields = [...form.querySelectorAll('label')].map((label) => {
+    const input = label.querySelector('input:not([type=checkbox]), select, textarea');
+    if (!input) return '';
+    const value = input === topic ? text(topic.selectedOptions[0]) : input.value.trim();
+    return input.tagName === 'TEXTAREA' ? (value && `\n${value}`) : line(text(label.querySelector('span')), value);
+  });
+  const products = [...form.querySelectorAll('.chips input:checked')].map((i) => text(i.nextElementSibling)).join(', ');
+  fields.splice(-1, 0, line(text(form.querySelector('.chips legend')), products));
+  const subject = `Aqua Bianca — ${text(topic.selectedOptions[0])}`;
+  location.href = `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fields.filter(Boolean).join('\n'))}`;
+  form.querySelector('.form-note').textContent = t('Otvara se vaš e-mail sa popunjenim upitom, ostaje samo da ga pošaljete. Ako se ne otvori, pišite na office@aquabianca.com.');
 }
 
 function lineup() {
@@ -52,6 +73,7 @@ function lineup() {
 export function initB2B() {
   if (!document.getElementById('partneri')) return;
   let filter = 'all';
+  document.querySelector('.spec-table').classList.toggle('bez-logistike', !HAS_LOGISTICS);
   renderSpec();
   onLang(() => renderSpec(filter));
   document.querySelectorAll('.spec-filter button').forEach((b) => b.addEventListener('click', () => {
@@ -65,7 +87,7 @@ export function initB2B() {
   });
   document.getElementById('contactForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    e.target.querySelector('.form-note').textContent = t('Prototip — forma nije povezana.');
+    sendEnquiry(e.target);
   });
   lineup();
 }
